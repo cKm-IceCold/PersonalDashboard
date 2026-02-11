@@ -1,16 +1,18 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect } from 'react';
+import { useAuthStore } from './stores/authStore';
+import Dashboard from './Dashboard';
+import LoginForm from './components/LoginForm';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const checkAuth = useAuthStore((state) => state.checkAuth);
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  return (
-    <>
+  useEffect(() => {
+    checkAuth(); // verify token on app load
+  }, []);
 
-    </>
-  )
+  return isAuthenticated ? <Dashboard /> : <LoginForm />;
 }
 
-export default App
+export default App;
